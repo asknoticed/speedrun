@@ -1,0 +1,39 @@
+/* ── Role accent colors ─────────────────────────────────── */
+:root {
+  --role-gp: #d4a574;       /* speedrun gp   — amber */
+  --role-team: #c87a5e;     /* speedrun team — terracotta */
+  --role-scout: #9bb5c4;    /* scout         — dusty blue */
+  --role-alum: #a3b89a;     /* alum          — sage */
+  --role-other: #b3a4b5;    /* a16z / other  — muted mauve */
+}
+
+/* ── Performance: content-visibility for long lists ────── */
+.directory-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 56px;
+}
+
+.directory-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+
+/* ── Hover: social icons fade up on parent hover ───────── */
+.directory-card .socials-group,
+.directory-row .socials-group {
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.directory-card:hover .socials-group,
+.directory-row:hover .socials-group {
+  opacity: 0.95;
+}
+
+/* ── Search bar: replace shadcn's default ring with a subtle border ── */
+.sr-search-input:focus-visible {
+  --tw-ring-shadow: none !important;
+  box-shadow: none !important;
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+}

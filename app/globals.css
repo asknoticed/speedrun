@@ -1,0 +1,523 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Fonts. Switzer drives all product UI; Fraunces is the brand/display
+     family. --font-mono falls back to a system monospace stack. */
+  --font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-heading: var(--font-fraunces), Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Type scale — size + line-height (+ tracking on display sizes), measured
+     against Lightfield. font-weight is applied separately (composable): a
+     15px label at weight 500 and a 15px subtitle at weight 400 share one
+     token. Generates `text-title-lg`, `text-body`, etc.
+       title-lg  28/36  -0.015em   auth + landing titles
+       title     21/27  -0.0075em  page + wizard titles
+       body      15/22             primary control text, subtitles
+       body-sm   14/20             secondary content
+       row       13/20             row text, nav items, legal, footer
+       label     12/16             UI labels, captions
+       micro     11/16             smallest UI label — badges, meta, captions */
+  --text-title-lg: 28px;
+  --text-title-lg--line-height: 36px;
+  --text-title-lg--letter-spacing: -0.015em;
+  --text-title: 21px;
+  --text-title--line-height: 27px;
+  --text-title--letter-spacing: -0.0075em;
+  --text-body: 15px;
+  --text-body--line-height: 22px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-row: 13px;
+  --text-row--line-height: 20px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-micro: 11px;
+  --text-micro--line-height: 16px;
+  /* Heading rungs between body and the title sizes — `title-sm` for compact
+     panel/section headings, `display` for large record/artifact titles. */
+  --text-title-sm: 18px;
+  --text-title-sm--line-height: 24px;
+  --text-display: 24px;
+  --text-display--line-height: 30px;
+
+  /* Standalone line-heights for cases that decouple from a type token's
+     bundled LH: `leading-heading` (compact single-line titles, 18px) and
+     `leading-prose` (relaxed multi-line body, 22px on text-body-sm). */
+  --leading-heading: 18px;
+  --leading-prose: 22px;
+
+  /* Colors — material layer (kept for shadcn primitives that read these
+     by name). The role layer below is the preferred app-side API. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-text: var(--brand-text);
+  --color-brand-wash: var(--brand-wash);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-700: var(--brand-700);
+  --color-brand-900: var(--brand-900);
+  --color-button-app: var(--button-app);
+  --color-button-app-hover: var(--button-app-hover);
+  --color-tag-blue: var(--tag-blue);
+  --color-tag-amber: var(--tag-amber);
+  --color-tag-purple: var(--tag-purple);
+  --color-tag-pink: var(--tag-pink);
+  --color-tag-coral: var(--tag-coral);
+  --color-tag-teal: var(--tag-teal);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ---- Semantic role layer (preferred for app code) -----------------
+     Mirrors Lightfield's role taxonomy on noticed's monochrome base. `--ink`
+     is the alpha-ink base (black in light, white in dark — set in :root/.dark),
+     so each role is declared ONCE here and auto-mirrors per mode. Surfaces keep
+     their material names (background / card / popover / sidebar) — they aren't
+     opacity-overloaded, so they need no role aliases. These roles replace
+     ad-hoc `text-foreground/NN`, `bg-foreground/NN`, `border-foreground/NN`. */
+
+  /* content — text / icon hierarchy, decreasing prominence */
+  --color-content-primary: oklch(var(--ink) / 0.85);
+  --color-content-secondary: oklch(var(--ink) / 0.7);
+  --color-content-tertiary: oklch(var(--ink) / 0.6);
+  --color-content-muted: oklch(var(--ink) / 0.5);
+  --color-content-faint: oklch(var(--ink) / 0.44);
+
+  /* fill — neutral surface washes, increasing weight */
+  --color-fill-subtle: oklch(var(--ink) / 0.05);
+  --color-fill-soft: oklch(var(--ink) / 0.1);
+  --color-fill-medium: oklch(var(--ink) / 0.2);
+  --color-fill-strong: oklch(var(--ink) / 0.3);
+
+  /* border — divider / edge weights (default = --border, field = --input) */
+  --color-border-default: oklch(var(--ink) / 0.12);
+  --color-border-field: oklch(var(--ink) / 0.16);
+  --color-border-strong: oklch(var(--ink) / 0.3);
+
+  /* interactive — neutral hover / selected overlays. Alias the existing accent
+     so the light=4% / dark=6% asymmetry is preserved; both roles share the
+     value today but stay semantically distinct for future divergence. */
+  --color-interactive-hover: var(--accent);
+  --color-interactive-selected: var(--accent);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Raised-control shadow — the subtle 1px drop under buttons / raised
+     surface controls (Google CTA, wizard Continue, `+ create`). Carries the
+     "lift" in light mode; in dark it's near-invisible by design. */
+  --shadow-raised: 0 1px 3px 0 oklch(0 0 0 / 0.04);
+
+  /* Floating-card shadow — used by chat side panels + any surface that
+     reads as "lifted off the page". 6% black, 24px blur. */
+  --shadow-floating: 0 8px 24px 0 oklch(0 0 0 / 0.06);
+
+  /* Popover shadow — menus, dropdowns, comboboxes. 0.5px hairline ring
+     (themed via --popover-ring) + a soft black drop that stays black in
+     both modes (white would feel like glow, not depth). */
+  --shadow-popover: 0 0 0 0.5px var(--popover-ring), 0 6px 18px 0 oklch(0 0 0 / 0.06);
+
+  /* Motion — the locked brand rule (150–200ms, ease-out, no bounce/spring)
+     expressed as transition defaults. A bare `transition-*` utility is now
+     brand-correct on its own; declare `duration-*`/`ease-*` only to
+     intentionally diverge (e.g. slower large-surface slides). */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ----------------------------------------------------------------
+   Dimension utilities — semantic sizes shared across onboarding surfaces.
+   `control` = the canonical interactive-control height (button / input /
+   select / brand plate), measured at 44px against Lightfield. `form` = the
+   onboarding column width (login + every wizard step).
+   ---------------------------------------------------------------- */
+@utility h-control {
+  height: 2.75rem; /* 44px */
+}
+@utility size-control {
+  width: 2.75rem; /* 44px */
+  height: 2.75rem;
+}
+@utility w-form {
+  width: 30rem; /* 480px */
+}
+
+/* Wordmark — the locked "noticed" logotype treatment, distinct from the
+   general display family. Fraunces variable axes from the brand type-tester:
+   weight 550, softness (SOFT) 50, wonky (WONK) 1 (ON), optical sizing auto
+   (ON), roman (italic OFF). This is the single source of truth: every logotype
+   render — and the "n" brand mark — composes `font-wordmark` instead of
+   `font-display` (which stays the display family for marketing headlines +
+   page titles). Retune the axes here, every wordmark updates. Requires the
+   opsz / SOFT / WONK axes on the loaded Fraunces variable font (see the
+   next/font loader in app/layout.tsx). */
+@utility font-wordmark {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "wght" 550, "SOFT" 50, "WONK" 1;
+}
+
+/* Hairline border — the 0.5px subpixel border width Lightfield uses for every
+   divider, field edge, and raised-surface outline. Width only (compose with a
+   `border-<color>` token, e.g. `border-hairline border-border`). Replaces
+   scattered `border-[0.5px]`. Directional variants follow the native side
+   infix (`border-b-2` → `border-b-hairline`) and replace the formerly
+   sanctioned `border-b-[0.5px]` escape hatch. */
+@utility border-hairline {
+  border-width: 0.5px;
+}
+@utility border-t-hairline {
+  border-top-width: 0.5px;
+}
+@utility border-b-hairline {
+  border-bottom-width: 0.5px;
+}
+@utility border-l-hairline {
+  border-left-width: 0.5px;
+}
+@utility border-r-hairline {
+  border-right-width: 0.5px;
+}
+@utility border-x-hairline {
+  border-left-width: 0.5px;
+  border-right-width: 0.5px;
+}
+@utility border-y-hairline {
+  border-top-width: 0.5px;
+  border-bottom-width: 0.5px;
+}
+
+/* ----------------------------------------------------------------
+   Light theme — canonical. Tuned against Lightfield. Muted variants
+   use alpha (`oklch(0 0 0 / N)`) per Lightfield's pattern.
+   `.light` re-asserts the light values on a subtree (forced-light
+   surfaces like the admin dashboard, and the /brand dual swatches),
+   mirroring how `.dark` forces dark.
+   ---------------------------------------------------------------- */
+:root,
+.light {
+  color-scheme: light;
+  /* Alpha-ink base for the semantic role layer (@theme inline). Black in
+     light, white in dark — lets every content/fill/border role mirror across
+     modes from one declaration. The L C H triplet (not a full color) so it
+     drops into `oklch(var(--ink) / N)`. */
+  --ink: 0 0 0;
+  /* Surface canvas — slightly warm (chroma 0.002, hue 90) so it pairs with
+     the warmed-sublime accent ramp without competing. PR #265-locked. */
+  --background: oklch(0.985 0.002 90);
+  --foreground: oklch(0 0 0 / 0.85);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0 0 0 / 0.85);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0 0 0 / 0.85);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0 0 0 / 0.04);
+  --secondary-foreground: oklch(0 0 0 / 0.85);
+  --muted: oklch(0 0 0 / 0.04);
+  --muted-foreground: oklch(0 0 0 / 0.6);
+  --accent: oklch(0 0 0 / 0.04);
+  --accent-foreground: oklch(0 0 0 / 0.85);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+
+  /* ---- Brand accent — locked warmed-sublime ramp -------------------------
+     5-stop ramp inspired by sublime.app's chartreuse, shifted ~3° toward
+     yellow with lower chroma so it sits on warm cream without shouting.
+     Ramp values are theme-independent (Approach A); semantic aliases below
+     swap by mode. */
+  --brand-50: oklch(0.98 0.04 125);   /* hover wash · subtle highlight (rarely used directly) */
+  --brand-100: oklch(0.95 0.09 125);  /* soft fill (rarely used directly) */
+  --brand-200: oklch(0.92 0.13 125);  /* base · the chip color */
+  --brand-700: oklch(0.45 0.09 145);  /* text on chip · deep accent text */
+  --brand-900: oklch(0.25 0.06 150);  /* deepest emphasis · dark-mode chip text */
+
+  /* Semantic aliases — what components actually consume. */
+  --brand: var(--brand-200);              /* the recognizable chip — marketing primary CTA */
+  /* WCAG: brand-700 on brand-200 in light = ~4.1:1, fails 4.5:1 for normal
+     text. brand-900 lifts contrast to ~7:1 (passes AAA). Dark already uses
+     brand-900 for symmetric contrast on the chip. */
+  --brand-foreground: var(--brand-900);
+  --brand-text: var(--brand-700);         /* brand-colored text: links, focus, accent emphasis */
+
+  /* Alpha-tinted brand — used for selection washes, the "new signals"
+     callout bg, etc. Same value in both modes; the bg underneath does
+     the work. 22% alpha matches the visibility of the browser default
+     ::selection (which Lightfield uses as-is). */
+  --brand-wash: oklch(0.92 0.13 125 / 0.22);
+
+  /* App-surface button chip (Lightfield CRM pattern). Pure white card on
+     cream reads as "elevated up" — sampled directly from
+     crm.lightfield.app's "Continue with Google" button in light mode. */
+  --button-app: oklch(1 0 0);
+  --button-app-hover: oklch(0 0 0 / 0.04);
+
+  /* ---- Categorical palette ----------------------------------------------
+     6 muted hues for tags, industries, persona categories, project types.
+     Spring (our brand) is NOT in this set — categorical color shouldn't
+     compete with brand identity. Hues are spread across the wheel and
+     avoid the brand's yellow-green range entirely.
+
+     Usage: base color directly for icon/text, 10% alpha for tag bg.
+     Pattern sampled from crm.lightfield.app/crm/accounts industry tags. */
+  --tag-blue: oklch(0.65 0.15 250);     /* tech · info · integrations */
+  --tag-amber: oklch(0.75 0.13 70);     /* finance · business · resources */
+  --tag-purple: oklch(0.62 0.18 295);   /* strategy · media · creative */
+  --tag-pink: oklch(0.68 0.18 340);     /* brand · design · marketing */
+  --tag-coral: oklch(0.65 0.18 25);     /* urgent · hot · important */
+  --tag-teal: oklch(0.65 0.12 195);     /* operations · health · ops */
+
+  --border: oklch(0 0 0 / 0.12);
+  --input: oklch(0 0 0 / 0.16);
+  /* Focus ring — darkened from 0.708 (2.48:1, failed WCAG 2.4.11/1.4.11) to
+     0.62 (3.5:1 vs background). Always rendered undiluted on the visible
+     focus state (`ring-ring`, never `ring-ring/NN`). */
+  --ring: oklch(0.62 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.375rem;
+  --sidebar: oklch(0.9702 0 0);
+  --sidebar-foreground: oklch(0 0 0 / 0.75);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0 0 0 / 0.04);
+  --sidebar-accent-foreground: oklch(0 0 0 / 0.85);
+  --sidebar-border: oklch(0 0 0 / 0.12);
+  /* Mirror --ring (0.62 = 3.5:1). The stock shadcn 0.708 is the exact value
+     the --ring comment above documents as a WCAG 2.4.11/1.4.11 FAIL (2.48:1);
+     the sidebar focus ring must clear the same 3:1 floor. */
+  --sidebar-ring: oklch(0.62 0 0);
+  --row-hover-bg: color-mix(in srgb, var(--background), black 4%);
+  --popover-ring: oklch(0 0 0 / 0.12);
+  --code-bg: #0d1117;
+}
+
+/* ----------------------------------------------------------------
+   Dark theme. Mirrors light: every alpha used in light has a matching
+   alpha in dark, so `text-foreground/60` reads the same hierarchy in
+   either mode. Surface stops use three lightness notches — borders and
+   shadows do the contrast work, not bg deltas.
+   ---------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+  --ink: 1 0 0; /* white ink — mirrors light's black for the role layer */
+  /* Surface canvas — warm-tinted stone-900 (hue 49) instead of pure neutral.
+     The brand thesis: don't inherit cool blue-slate dark canvases when the
+     accent is warm. PR #265-locked. */
+  --background: oklch(0.147 0.004 49);
+  --foreground: oklch(0.985 0.001 106);
+  /* Card / popover are OPAQUE raised surfaces in dark — Lightfield's measured
+     `neutral-z3` (raised stop), warm-tinted to match the canvas. Opaque is
+     required: popovers/menus and the floating chat panel are portaled over
+     arbitrary content, so an alpha bg reads as see-through. The 0.5px
+     hairline ring (`--shadow-popover`) carries the definition. */
+  --card: oklch(0.216 0.006 56);
+  --card-foreground: oklch(0.985 0.001 106);
+  --popover: oklch(0.216 0.006 56);
+  --popover-foreground: oklch(0.985 0.001 106);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.215 0 0);
+  --secondary: oklch(1 0 0 / 0.06);
+  --secondary-foreground: oklch(1 0 0 / 0.85);
+  --muted: oklch(1 0 0 / 0.06);
+  /* Opaque warm light gray instead of white-alpha — needs the chroma to
+     read against the warm card/canvas without going green-tinted. */
+  --muted-foreground: oklch(0.709 0.01 56);
+  --accent: oklch(1 0 0 / 0.06);
+  --accent-foreground: oklch(1 0 0 / 0.85);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  /* ---- Brand accent — same ramp; aliases swap per Approach A ----------- */
+  /* Ramp values inherit from :root via CSS cascade (theme-independent). */
+  --brand: var(--brand-200);              /* same chip color in dark — brand identity stays */
+  --brand-foreground: var(--brand-900);   /* deeper text on chip for max contrast */
+  --brand-text: var(--brand-200);         /* the chip color used AS text on dark canvas — pops */
+
+  /* Brand wash inherits from :root (alpha-tinted, theme-independent). */
+
+  /* App-surface button chip — Lightfield CRM dark recipe. 10% white overlay
+     reads as gray on dark stone. Slightly higher alpha than light because
+     dark needs more contrast budget to read as elevated. Sampled directly
+     from crm.lightfield.app login. */
+  --button-app: oklch(1 0 0 / 0.1);
+  --button-app-hover: oklch(1 0 0 / 0.14);
+
+  /* Categorical palette — identical to :root. The hues are tuned to read on
+     both modes at 10% alpha; explicit dark overrides aren't needed today. */
+  --tag-blue: oklch(0.65 0.15 250);
+  --tag-amber: oklch(0.75 0.13 70);
+  --tag-purple: oklch(0.62 0.18 295);
+  --tag-pink: oklch(0.68 0.18 340);
+  --tag-coral: oklch(0.65 0.18 25);
+  --tag-teal: oklch(0.65 0.12 195);
+
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.16);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.2 0 0);
+  --sidebar-foreground: oklch(1 0 0 / 0.85);
+  --sidebar-primary: oklch(0.85 0 0);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(1 0 0 / 0.06);
+  --sidebar-accent-foreground: oklch(1 0 0 / 0.85);
+  --sidebar-border: oklch(1 0 0 / 0.1);
+  --sidebar-ring: oklch(0.556 0 0);
+  --row-hover-bg: color-mix(in srgb, var(--background), white 6%);
+  --popover-ring: oklch(1 0 0 / 0.1);
+}
+
+/* rehype-pretty-code dual-theme: show matching variant, hide the other. */
+:root [data-theme="dark"] {
+  display: none;
+}
+.dark [data-theme="light"] {
+  display: none;
+}
+.dark [data-theme="dark"] {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+  }
+
+  html {
+    background-color: var(--background);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  [role="link"] {
+    cursor: pointer;
+  }
+
+  /* Text-selection highlight — brand-wash background. Universal across both
+     surfaces; selection is a form of interactive state, which is one of the
+     places we lean on brand. Text color stays at the inherited --foreground
+     so we keep readable contrast (~13:1) and avoid the green-on-green look. */
+  ::selection {
+    background-color: var(--brand-wash);
+  }
+  ::-moz-selection {
+    background-color: var(--brand-wash);
+  }
+
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Prose tuning for rendered markdown inside the product. */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--foreground);
+  /* Links use --brand-text (theme-aware brand TEXT color), never --brand —
+     the chip fill (brand-200, L 0.92) is ~1.2:1 on light surfaces as text. */
+  --tw-prose-links: var(--brand-text);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--muted-foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: color-mix(in oklab, var(--muted) 85%, transparent);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+
+  --tw-prose-invert-body: var(--foreground);
+  --tw-prose-invert-headings: var(--foreground);
+  --tw-prose-invert-links: var(--brand-text);
+  --tw-prose-invert-bold: var(--foreground);
+  --tw-prose-invert-counters: var(--muted-foreground);
+  --tw-prose-invert-bullets: var(--muted-foreground);
+  --tw-prose-invert-hr: var(--border);
+  --tw-prose-invert-quotes: var(--muted-foreground);
+  --tw-prose-invert-quote-borders: var(--border);
+  --tw-prose-invert-captions: var(--muted-foreground);
+  --tw-prose-invert-code: var(--foreground);
+  --tw-prose-invert-pre-code: var(--foreground);
+  --tw-prose-invert-pre-bg: color-mix(in oklab, var(--muted) 85%, transparent);
+  --tw-prose-invert-th-borders: var(--border);
+  --tw-prose-invert-td-borders: var(--border);
+}

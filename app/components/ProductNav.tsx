@@ -23,7 +23,7 @@ export function ProductNav() {
           {/* Desktop links */}
           <div className="hidden items-center gap-6 sm:flex">
             <a
-              href="https://www.noticed.so/faq"
+              href="https://asknoticed.com/faq"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-muted-foreground no-underline transition-colors hover:text-foreground"
@@ -31,7 +31,7 @@ export function ProductNav() {
               faq
             </a>
             <Button asChild size="sm" variant="default" className="rounded-lg text-xs">
-              <a href="https://www.noticed.so/" target="_blank" rel="noopener noreferrer">
+              <a href="https://asknoticed.com/" target="_blank" rel="noopener noreferrer">
                 early access
               </a>
             </Button>
@@ -48,7 +48,7 @@ export function ProductNav() {
               <SheetTitle className="sr-only">Navigation menu</SheetTitle>
               <div className="flex flex-col gap-4">
                 <a
-                  href="https://www.noticed.so/faq"
+                  href="https://asknoticed.com/faq"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-muted-foreground no-underline transition-colors hover:text-foreground"
@@ -57,7 +57,7 @@ export function ProductNav() {
                   faq
                 </a>
                 <Button asChild size="sm" variant="default" className="w-fit rounded-lg text-xs">
-                  <a href="https://www.noticed.so/" target="_blank" rel="noopener noreferrer">
+                  <a href="https://asknoticed.com/" target="_blank" rel="noopener noreferrer">
                     early access
                   </a>
                 </Button>

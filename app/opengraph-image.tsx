@@ -76,7 +76,7 @@ export default async function Image() {
             display: "flex",
           }}
         >
-          noticed.so
+          asknoticed.com
         </div>
       </div>
     ),
